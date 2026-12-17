@@ -1,0 +1,46 @@
+"""Leitura da configuração do projeto (Sessão 3)."""
+from pathlib import Path
+
+import yaml
+
+CHAVES_OBRIGATORIAS = ("ficheiro_vendas", "moeda")
+
+
+class ConfigInvalida(Exception):
+    """O ficheiro de configuração não existe ou falta-lhe alguma chave obrigatória."""
+
+
+def carregar_config(caminho: str) -> dict:
+    """Lê o ficheiro YAML e devolve um dicionário com a configuração."""
+    # TODO 1: se o ficheiro não existir (Path(caminho).exists()), levanta ConfigInvalida.
+    # TODO 2: abre o ficheiro com with open(...) e lê-o com yaml.safe_load(ficheiro).
+    # TODO 3: vê que chaves de CHAVES_OBRIGATORIAS faltam (compreensão de lista)
+    #         e, se faltar alguma, levanta ConfigInvalida com os nomes em falta.
+    # TODO 4: devolve o dicionário.
+    caminho = Path(caminho)
+
+    if not caminho.exists():
+        raise ConfigInvalida(
+            f"Ficheiro de configuração não encontrado: {caminho}"
+        )
+
+    with open(caminho, encoding="utf-8") as ficheiro:
+        config = yaml.safe_load(ficheiro)
+
+    if not isinstance(config, dict):
+        raise ConfigInvalida(
+            "A configuração deve ser um dicionário YAML."
+        )
+
+    faltam = [
+        chave
+        for chave in CHAVES_OBRIGATORIAS
+        if chave not in config
+    ]
+
+    if faltam:
+        raise ConfigInvalida(
+            f"Chaves obrigatórias em falta: {', '.join(faltam)}"
+        )
+
+    return config
