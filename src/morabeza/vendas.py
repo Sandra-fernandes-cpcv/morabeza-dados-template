@@ -11,6 +11,7 @@ from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
+from time import perf_counter
 
 ILHAS_SERVIDAS = {"Santiago", "São Vicente", "Sal", "Boa Vista", "Fogo", "Santo Antão"}
 
@@ -72,6 +73,7 @@ def criar_venda(linha: dict[str, str]) -> Venda:
     return Venda(
         venda_id=linha["venda_id"],
         data=data,
+        cliente_id=linha["cliente_id"],
         ilha=linha["ilha"],
         categoria=linha["categoria"],
         quantidade=quantidade,
